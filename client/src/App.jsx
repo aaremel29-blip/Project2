@@ -1,5 +1,17 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios' // Make sure you've run: npm install axios
+import axios from 'axios' 
+
+function Box() {
+  const [text, setText] = useState('');
+
+  return (
+    <div>
+      <input type = "text" value = {text} onChange = {(formtext) => setText(formtext.target.value)}/>
+      <button onClick = {() => console.log('You typed', text)}> Submit</button>
+    </div>
+  );
+}
+
 
 function App() {
   const [greeting, setGreeting] = useState("Loading...")
@@ -17,6 +29,7 @@ function App() {
     <div style={{ textAlign: 'center', marginTop: '50px' }}>
       <h1>MERN Stack Test</h1>
       <p>Message from Backend: <strong>{greeting}</strong></p>
+      <Box />
     </div>
   )
 }
