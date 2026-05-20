@@ -1,8 +1,8 @@
+
 // make a list of the courses I will be taking, the ones I want to take, and the ones I have taken and are currently taking
 import { useEffect, useState } from 'react'
 import axios from 'axios' 
 import './App.css'
-
 function DataDraw() {
   const [text, setText] = useState('');
   const [backendresponseMsg, setbackendResponseMsg] = useState('');
@@ -13,6 +13,7 @@ function DataDraw() {
       })
       .catch(err => console.error("Error:", err));
   };
+
   return (
     <>
       <div>
@@ -74,27 +75,23 @@ function Current() {
     </div>
   )
 }
-
 function ToDo({ text }) {
   const [futurelist, showfuturelist] = useState(false);
 
   return (
-    <div id = "Future">
+    <div id="Future">
       <h2>ToDo</h2>
-      {/* <button onClick = {() => showfuturelist(!futurelist)} id = "todo">
-        {futurelist ? "Hide Course1s" : "Show Courses"}
-      </button> */}
 
       <button onClick={() => {
-        axios.post('http://localhost:5000/api/newUser', {
-        name: text
-        })
-        .then(res => console.log(res.data))
-        .catch(err => console.error(err));
-        }}>
+        axios.post('http://localhost:5000/api/newUser', { name: text })
+          .then(res => {
+            console.log(res.data);
+            showfuturelist(true); 
+          })
+          .catch(err => console.error(err));
+      }}>
         Enter
       </button>
-
       {futurelist && (
         <>
           <p>Calculus</p>
@@ -103,8 +100,7 @@ function ToDo({ text }) {
         </>
       )}
     </div>
-  )
+  );
 }
-
 
 export default DataDraw
